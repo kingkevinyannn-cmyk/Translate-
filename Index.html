@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Custom Translator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; }
+        textarea, input { width: 100%; margin: 10px 0; padding: 10px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Custom Translator</h1>
+        <p>Rules: s→a, v→c, t→r</p>
+        
+        <textarea id="inputText" placeholder="Enter text to translate..." rows="4">s vst</textarea>
+        <button onclick="translateText()">Translate</button>
+        <textarea id="outputText" placeholder="Translation will appear here..." rows="4" readonly></textarea>
+        
+        <h3>Customize Rules:</h3>
+        <div id="rules">
+            <input type="text" id="fromChar" placeholder="From letter" maxlength="1" style="width: 100px;">
+            <input type="text" id="toChar" placeholder="To letter" maxlength="1" style="width: 100px;">
+            <button onclick="addRule()">Add Rule</button>
+        </div>
+    </div>
+
+    <script>
+        let translationRules = {
+            'q': 'p',
+            'w': 'q',
+            'e': 'w',
+            'r': 'e',
+            't': 'r',
+            'y': 't',
+            'u': 'y',
+            'i': 'u',
+            'o': 'i',
+            'p': 'o',
+            'a': 'l',
+            's': 'a',
+            'd': 's',
+            'f': 'd',
+            'g': 'f',
+            'h': 'g',
+            'j': 'h',
+            'k': 'j',
+            'l': 'k',
+            'z': 'm',
+            'x': 'z',
+            'c': 'x',
+            'v': 'c',
+            'b': 'v',
+            'n': 'b',
+            'm': 'n'
+        };
+
+        function translateText() {
+            const input = document.getElementById('inputText').value;
+            let output = '';
+            
+            for (let char of input) {
+                const lowerChar = char.toLowerCase();
+                if (translationRules[lowerChar]) {
+                    // Apply translation, preserving case
+                    output += char === char.toUpperCase() 
+                        ? translationRules[lowerChar].toUpperCase() 
+                        : translationRules[lowerChar];
+                } else {
+                    output += char;
+                }
+            }
+            
+            document.getElementById('outputText').value = output;
+        }
+
+        function addRule() {
+            const fromChar = document.getElementById('fromChar').value.toLowerCase();
+            const toChar = document.getElementById('toChar').value.toLowerCase();
+            
+            if (fromChar && toChar) {
+                translationRules[fromChar] = toChar;
+                alert(`Added rule: ${fromChar}→${toChar}`);
+                document.getElementById('fromChar').value = '';
+                document.getElementById('toChar').value = '';
+            }
+        }
+
+        // Translate the example on page load
+        window.onload = translateText;
+    </script>
+</body>
+</html>
